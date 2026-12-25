@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 
@@ -12,16 +13,16 @@ MIN_CERTIFICATE_PROGRESS = 80
 def find_orders(email):
     """Находит список заказов по email покупателя."""
 
-    with sqlite3.connect(DATABASE_PATH) as conn:
+    with closing(sqlite3.connect(DATABASE_PATH)) as conn, conn:
 
         conn.row_factory = sqlite3.Row
 
         rows = conn.execute("""
-            SELECT o.id, c.title, o.status, o.amount
+            SELECT o.id, c.title, o.status, o.amount, o.progress_pct, c.start_date
             FROM orders o
             JOIN customers u ON o.customer_id = u.id
             JOIN courses c ON o.course_id = c.id
-            WHERE u.email = ?
+            WHERE u.email = ? COLLATE NOCASE
         """, (email,)).fetchall()
 
         orders = []
@@ -35,7 +36,7 @@ def find_orders(email):
 def get_order_details(email, order_id):
     """Возвращает информацию о конкретном заказе."""
 
-    with sqlite3.connect(DATABASE_PATH) as conn:
+    with closing(sqlite3.connect(DATABASE_PATH)) as conn, conn:
 
         conn.row_factory = sqlite3.Row
 
@@ -45,7 +46,7 @@ def get_order_details(email, order_id):
             FROM orders o
             JOIN customers u ON o.customer_id = u.id
             JOIN courses c ON o.course_id = c.id
-            WHERE u.email = ? AND o.id = ?
+            WHERE u.email = ? COLLATE NOCASE AND o.id = ?
         """, (email, order_id)).fetchone()
 
         if row is None:
@@ -93,7 +94,7 @@ def check_refund_conditions(email, order_id):
 def execute_refund(email, order_id):
     """Оформляет возврат и обновляет статус заказа."""
 
-    with sqlite3.connect(DATABASE_PATH) as conn:
+    with closing(sqlite3.connect(DATABASE_PATH)) as conn, conn:
 
         conn.execute("BEGIN IMMEDIATE")
 
@@ -129,7 +130,7 @@ def execute_refund(email, order_id):
 def generate_certificate(email, order_id):
     """Выдаёт сертификат при выполнении условий."""
 
-    with sqlite3.connect(DATABASE_PATH) as conn:
+    with closing(sqlite3.connect(DATABASE_PATH)) as conn, conn:
 
         conn.execute("BEGIN IMMEDIATE")
 
@@ -178,14 +179,14 @@ def generate_certificate(email, order_id):
 def check_refund_status(email, order_id, amount):
     """Проверяет корректность выполнения возврата в базе данных."""
 
-    with sqlite3.connect(DATABASE_PATH) as conn:
+    with closing(sqlite3.connect(DATABASE_PATH)) as conn, conn:
 
         row = conn.execute("""
             SELECT o.status, COUNT(r.order_id), MAX(r.amount)
             FROM orders o
             JOIN customers c ON o.customer_id = c.id
             LEFT JOIN refunds r ON r.order_id = o.id
-            WHERE c.email = ? AND o.id = ?
+            WHERE c.email = ? COLLATE NOCASE AND o.id = ?
             GROUP BY o.id, o.status
         """, (email, order_id)).fetchone()
 

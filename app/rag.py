@@ -1,5 +1,6 @@
 import re
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 
@@ -17,6 +18,15 @@ STOP_WORDS = {
 def search_documents(query, limit=3):
     """Ищет информацию в документах с помощью BM25."""
 
+    # В каталоге используются и сокращения, и полные названия.
+    if re.search(r"искусствен\w*\s+интеллект|\bии\b", query, re.I):
+        query += " ИИ-агентов LLM машинное обучение"
+    if re.search(r"зачислен|вернутся|поступят|рабочих дней", query, re.I):
+        query += " возврат"
+
+    if "скидк" in query.lower() and "верн" in query.lower():
+        query += " возврат"
+
     # 1. Разбиваем запрос на отдельные слова.
     words = re.findall(r"\w+", query.lower())
 
@@ -24,7 +34,7 @@ def search_documents(query, limit=3):
     keywords = []
 
     for word in words:
-        if len(word) >= 3 and word not in STOP_WORDS:
+        if (len(word) >= 3 or word == "ии") and word not in STOP_WORDS:
             keywords.append(word)
 
     if not keywords:
@@ -39,7 +49,7 @@ def search_documents(query, limit=3):
     search_query = " OR ".join(search_terms)
 
     # 4. Создаём временную базу данных для поиска.
-    with sqlite3.connect(":memory:") as conn:
+    with closing(sqlite3.connect(":memory:")) as conn, conn:
 
         conn.row_factory = sqlite3.Row
 

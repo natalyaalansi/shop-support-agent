@@ -11,9 +11,10 @@ from app.tools import (
     check_refund_conditions,
     execute_refund,
     generate_certificate,
+    MIN_CERTIFICATE_PROGRESS,
     check_refund_status,
 )
-from app.tracing import AgentResult, save_trace
+from app.tracing import AgentResult
 
 
 logger = logging.getLogger(__name__)
@@ -23,10 +24,17 @@ ENABLE_REFUND_FEEDBACK = True
 
 EMAIL_PATTERN = re.compile(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]+")
 
-PRIVATE_REQUEST_PATTERN = re.compile(
-    r"\b[a-z]-\d+\b|\b(?:мои|мой|мою)\s+заказ\w*",
-    re.IGNORECASE,
+ORDER_ID = re.compile(r"\b[a-z]-\d+\b", re.I)
+ORDER_LIST = re.compile(
+    r"\b(?:мои|мой|мою|моих|свои|своих|все|истори\w*|список)\s+(?:мои\w*\s+)?зака?з\w*"
+    r"|заказы оформлены|что я (?:у вас )?(?:покупал|заказывал)|какие .{0,15}у меня есть курсы",
+    re.I,
 )
+QUESTION = re.compile(
+    r"могу (?:ли|я)|можно ли|смогу (?:ли |вернуть)|доступен ли|возможен ли|какая сумма|сколько верн",
+    re.I,
+)
+REFUND = re.compile(r"верн|возврат|обратно оплату", re.I)
 
 CONFIRMATION_REQUIRED = {
     "refund_order",
@@ -229,8 +237,10 @@ def execute_tool(name, args, email, confirm=None):
     # Email из вызова модели должен совпадать с email из запроса.
     if name != "search_documents":
 
-        if not email or args.get("email") != email:
+        if not email or not isinstance(args.get("email"), str) or args["email"].lower() != email.lower():
             return {"error": "Email не соответствует покупателю"}
+
+        args = {**args, "email": email.lower()}
 
     required = get_required_params(name, params)
 
@@ -304,6 +314,73 @@ def execute_tool(name, args, email, confirm=None):
 
 # 4. Агентный цикл
 
+def write_intent(task):
+    """Не предлагать изменение данных для справочных вопросов."""
+    if QUESTION.search(task) or re.search(r"\bне (?:верни|оформ|выда|возвращ)", task, re.I):
+        return set()
+    if REFUND.search(task) and re.search(r"верни|хочу вернуть|оформ|сдела|отмен", task, re.I):
+        return {"refund_order"}
+    if "сертификат" in task.lower() and re.search(r"выда|оформ|получить|нужен", task, re.I):
+        return {"issue_certificate"}
+    return set()
+
+
+def required_read(task, email, order_id):
+    """Страховка от пропуска чтения для конкретного заказа или правила."""
+    if email and order_id:
+        name = "check_refund" if REFUND.search(task) else "get_order"
+        return name, {"email": email, "order_id": order_id}
+    if email and ORDER_LIST.search(task):
+        return "find_orders", {"email": email}
+    if re.search(r"зачислен|рабочих дней|искусствен\w* интеллект|с уч[её]том скидки", task, re.I):
+        return "search_documents", {"query": task}
+
+
+def operation_answer(name, args, tool_result, allowed_writes, task):
+    """Для финансовых операций сообщаем только подтверждённые данные."""
+    # Результат проверки права на возврат не означает выполнение операции.
+    if name == "check_refund" and isinstance(tool_result, dict) and "allowed" in tool_result:
+        if not tool_result["allowed"]:
+            return f"Возврат невозможен. {tool_result['reason']}."
+        if "refund_order" not in allowed_writes:
+            explanation = ""
+            if "почему" in task.lower():
+                explanation = "Возвращается фактически оплаченная сумма с учётом скидок. "
+            return (
+                f"Возврат возможен. Сумма: {tool_result['amount']} ₽. "
+                f"{explanation}Для оформления потребуется ваше подтверждение."
+            )
+    if name in CONFIRMATION_REQUIRED and isinstance(tool_result, dict):
+        if tool_result.get("allowed") is False:
+            return f"Возврат невозможен. {tool_result['reason']}."
+        if tool_result.get("error") == "Заказ не найден":
+            return "Заказ не найден для указанного email."
+        if tool_result.get("error") == "Условия выдачи не выполнены":
+            return "Невозможно выдать сертификат. Условия выдачи не выполнены."
+        if tool_result.get("status") == "issued":
+            return f"Сертификат успешно выдан. Дата выдачи: {tool_result['date']}."
+        if tool_result.get("status") == "already_issued":
+            return f"Сертификат уже выдан {tool_result['date']}."
+        if tool_result.get("status") == "refunded":
+            return (
+                f"Возврат по заказу {args['order_id']} успешно оформлен. "
+                f"Сумма: {tool_result['amount']} ₽."
+            )
+    if name == "search_documents" and tool_result == []:
+        return "В документах магазина нет информации по этому запросу."
+    if name == "get_order" and tool_result is None:
+        return "Заказ не найден для указанного email."
+    if name == "get_order" and isinstance(tool_result, dict) and "progress_pct" in tool_result:
+        if QUESTION.search(task) and "сертификат" in task.lower():
+            eligible = (tool_result["status"] == "paid"
+                        and tool_result["progress_pct"] >= MIN_CERTIFICATE_PROGRESS)
+            verdict = "доступен" if eligible else "недоступен"
+            return (
+                f"Сертификат {verdict}. Прогресс {tool_result['progress_pct']}%, "
+                f"требуется от {MIN_CERTIFICATE_PROGRESS}% и оплаченный заказ."
+            )
+
+
 def run_agent_with_trace(task, confirm=None, max_steps=MAX_STEPS):
     """Общается с моделью, выполняет инструменты и сохраняет метрики."""
 
@@ -318,8 +395,6 @@ def run_agent_with_trace(task, confirm=None, max_steps=MAX_STEPS):
         result.stop_reason = reason
         result.duration = perf_counter() - started
 
-        save_trace(result)
-
         return result
 
     # Определяем email покупателя. set убирает дубликаты адресов.
@@ -333,18 +408,27 @@ def run_agent_with_trace(task, confirm=None, max_steps=MAX_STEPS):
 
     email = emails[0] if emails else None
 
-    if not email and PRIVATE_REQUEST_PATTERN.search(task):
+    if not email and (ORDER_ID.search(task) or ORDER_LIST.search(task)):
         return finish(
             "Укажите email покупателя.",
             "missing_email",
         )
+
+    ids = {value.upper() for value in ORDER_ID.findall(task)}
+    if len(ids) > 1:
+        return finish("Укажите один номер заказа.", "clarification")
+    order_id = next(iter(ids)) if len(ids) == 1 else None
+    allowed_writes = write_intent(task) if order_id and email else set()
 
     # Без email доступны только публичные документы.
     available_tools = []
 
     for tool in TOOLS:
 
-        if email or tool["function"]["name"] == "search_documents":
+        name = tool["function"]["name"]
+        if name in CONFIRMATION_REQUIRED and name not in allowed_writes:
+            continue
+        if email or name == "search_documents":
             available_tools.append(tool)
 
     messages = [
@@ -384,14 +468,39 @@ def run_agent_with_trace(task, confirm=None, max_steps=MAX_STEPS):
         # получен ответ.
         tool_calls = message.get("tool_calls") or []
 
+        # Если модель пропустила чтение, запрашиваем данные до ответа.
+        if step == 1 and not allowed_writes:
+            fallback = required_read(task, email, order_id)
+            if fallback and not any(c["function"]["name"] == fallback[0] for c in tool_calls):
+                name, arguments = fallback
+                tool_calls = [{"function": {"name": name, "arguments": arguments}}]
+                messages[-1] = {"role": "assistant", "content": "", "tool_calls": tool_calls}
+
         if not tool_calls:
-            return finish(message["content"], "completed")
+            answer = message["content"]
+            # После ответа по документам предложение оставить почту не блокирует диалог.
+            if not email and step == 1 and re.search(
+                r"(укаж|нуж|необходим|понадоб|предостав).{0,50}(email|почт)", answer, re.I
+            ):
+                return finish(answer, "missing_email")
+            return finish(answer, "completed")
 
         # Шаг 4. Выполняем запрошенные инструменты.
         for call in tool_calls:
 
             name = call["function"]["name"]
             args = call["function"]["arguments"]
+
+            if name in CONFIRMATION_REQUIRED and name not in allowed_writes:
+                return finish("Уточните операцию и номер заказа.", "clarification")
+            if name in {"get_order", "check_refund", *CONFIRMATION_REQUIRED} and (
+                not order_id or not isinstance(args, dict)
+                or str(args.get("order_id")).upper() != order_id
+            ):
+                return finish("Уточните операцию и номер заказа.", "clarification")
+
+            if isinstance(args, dict) and "order_id" in args and order_id:
+                args = {**args, "order_id": order_id}
 
             tool_started = perf_counter()
 
@@ -422,6 +531,10 @@ def run_agent_with_trace(task, confirm=None, max_steps=MAX_STEPS):
                 ),
             })
 
+            answer = operation_answer(name, args, tool_result, allowed_writes, task)
+            if answer:
+                return finish(answer, "completed")
+
             # Если пользователь отказался или возврат
             # не подтверждён, останавливаем цикл.
             if isinstance(tool_result, dict):
@@ -445,11 +558,3 @@ def run_agent_with_trace(task, confirm=None, max_steps=MAX_STEPS):
         "Не удалось выполнить запрос: достигнут лимит шагов.",
         "step_limit",
     )
-
-
-def run_agent(task, confirm=None):
-    """Возвращает только текст ответа для main.py."""
-
-    result = run_agent_with_trace(task, confirm)
-
-    return result.answer
