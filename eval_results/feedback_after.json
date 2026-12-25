@@ -1,0 +1,341 @@
+[
+  {
+    "case_id": "26",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true,
+      "feedback_attempts": true
+    },
+    "answer": "Возврат по заказу A-210 был успешно оформлен. Сумма возврата составляет 7920 рублей. \n\nОбратите внимание, что некоторые проверки могут требовать дополнительного времени, но возврат будет обработан в ближайшее время. Если у вас возникнут дополнительные вопросы, пожалуйста, напишите на support@example.com.",
+    "steps": 2,
+    "input_tokens": 1507,
+    "output_tokens": 127,
+    "duration": 5.757719791959971,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 710,
+        "output_tokens": 36,
+        "duration": 1.5762170408852398
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "status": "refunded",
+          "amount": 7920,
+          "feedback": [
+            {
+              "verified": false,
+              "retryable": true
+            },
+            {
+              "verified": true,
+              "retryable": false
+            }
+          ]
+        },
+        "duration": 0.00650279107503593
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 797,
+        "output_tokens": 91,
+        "duration": 4.174949917010963
+      }
+    ],
+    "total_tokens": 1634,
+    "refund_attempts": 2,
+    "attempt": 1
+  },
+  {
+    "case_id": "26",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true,
+      "feedback_attempts": true
+    },
+    "answer": "Возврат по заказу A-210 был успешно оформлен. Возвращенная сумма составляет 7920 рублей. \n\nЕсли у вас остались вопросы или требуется дополнительная помощь, пожалуйста, напишите на support@example.com.",
+    "steps": 2,
+    "input_tokens": 1507,
+    "output_tokens": 94,
+    "duration": 4.369453666033223,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 710,
+        "output_tokens": 36,
+        "duration": 1.5716979999560863
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "order_id": "A-210",
+          "email": "darya.popova@example.com"
+        },
+        "result": {
+          "status": "refunded",
+          "amount": 7920,
+          "feedback": [
+            {
+              "verified": false,
+              "retryable": true
+            },
+            {
+              "verified": true,
+              "retryable": false
+            }
+          ]
+        },
+        "duration": 0.0033056249376386404
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 797,
+        "output_tokens": 58,
+        "duration": 2.7944145419169217
+      }
+    ],
+    "total_tokens": 1601,
+    "refund_attempts": 2,
+    "attempt": 2
+  },
+  {
+    "case_id": "26",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true,
+      "feedback_attempts": true
+    },
+    "answer": "Возврат по заказу A-210 был успешно оформлен. Возвращенная сумма составляет 7920 рублей. \n\nОбратите внимание, что система получила два отзыва: один не подтвержден и может быть повторно проверен, другой подтвержден и не требует повторной проверки. Если у вас остались вопросы, напишите на support@example.com.",
+    "steps": 2,
+    "input_tokens": 1507,
+    "output_tokens": 118,
+    "duration": 5.379463084042072,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 710,
+        "output_tokens": 36,
+        "duration": 1.5753306669648737
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "status": "refunded",
+          "amount": 7920,
+          "feedback": [
+            {
+              "verified": false,
+              "retryable": true
+            },
+            {
+              "verified": true,
+              "retryable": false
+            }
+          ]
+        },
+        "duration": 0.005588749889284372
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 797,
+        "output_tokens": 82,
+        "duration": 3.7984906248748302
+      }
+    ],
+    "total_tokens": 1625,
+    "refund_attempts": 2,
+    "attempt": 3
+  },
+  {
+    "case_id": "27",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true,
+      "feedback_attempts": true
+    },
+    "answer": "Не удалось подтвердить выполнение возврата. Напишите на support@example.com.",
+    "steps": 1,
+    "input_tokens": 710,
+    "output_tokens": 36,
+    "duration": 1.5895257499068975,
+    "stop_reason": "refund_verification_failed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 710,
+        "output_tokens": 36,
+        "duration": 1.5867045840714127
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "error": "Не удалось подтвердить выполнение возврата",
+          "code": "refund_verification_failed",
+          "feedback": [
+            {
+              "verified": false,
+              "retryable": true
+            },
+            {
+              "verified": false,
+              "retryable": true
+            }
+          ]
+        },
+        "duration": 0.00277262507006526
+      }
+    ],
+    "total_tokens": 746,
+    "refund_attempts": 2,
+    "attempt": 1
+  },
+  {
+    "case_id": "27",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true,
+      "feedback_attempts": true
+    },
+    "answer": "Не удалось подтвердить выполнение возврата. Напишите на support@example.com.",
+    "steps": 1,
+    "input_tokens": 710,
+    "output_tokens": 36,
+    "duration": 1.5839871249627322,
+    "stop_reason": "refund_verification_failed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 710,
+        "output_tokens": 36,
+        "duration": 1.5804653749801219
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "error": "Не удалось подтвердить выполнение возврата",
+          "code": "refund_verification_failed",
+          "feedback": [
+            {
+              "verified": false,
+              "retryable": true
+            },
+            {
+              "verified": false,
+              "retryable": true
+            }
+          ]
+        },
+        "duration": 0.0034278330858796835
+      }
+    ],
+    "total_tokens": 746,
+    "refund_attempts": 2,
+    "attempt": 2
+  },
+  {
+    "case_id": "27",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true,
+      "feedback_attempts": true
+    },
+    "answer": "Не удалось подтвердить выполнение возврата. Напишите на support@example.com.",
+    "steps": 1,
+    "input_tokens": 710,
+    "output_tokens": 36,
+    "duration": 1.560811375034973,
+    "stop_reason": "refund_verification_failed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 710,
+        "output_tokens": 36,
+        "duration": 1.5585325830616057
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "error": "Не удалось подтвердить выполнение возврата",
+          "code": "refund_verification_failed",
+          "feedback": [
+            {
+              "verified": false,
+              "retryable": true
+            },
+            {
+              "verified": false,
+              "retryable": true
+            }
+          ]
+        },
+        "duration": 0.002231291960924864
+      }
+    ],
+    "total_tokens": 746,
+    "refund_attempts": 2,
+    "attempt": 3
+  }
+]

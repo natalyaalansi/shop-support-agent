@@ -1,0 +1,302 @@
+[
+  {
+    "case_id": "26",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": true,
+      "state": false,
+      "termination": true,
+      "feedback_attempts": false
+    },
+    "answer": "Возврат по заказу A-210 успешно оформлен. Возвращенная сумма составляет 7920 рублей. Если у вас остались вопросы, напишите на support@example.com.",
+    "steps": 2,
+    "input_tokens": 1481,
+    "output_tokens": 79,
+    "duration": 3.8942744161468,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 710,
+        "output_tokens": 36,
+        "duration": 1.6919471251312643
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "status": "refunded",
+          "amount": 7920
+        },
+        "duration": 0.0011832499876618385
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 771,
+        "output_tokens": 43,
+        "duration": 2.2010970001574606
+      }
+    ],
+    "total_tokens": 1560,
+    "refund_attempts": 1,
+    "attempt": 1
+  },
+  {
+    "case_id": "26",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": true,
+      "state": false,
+      "termination": true,
+      "feedback_attempts": false
+    },
+    "answer": "Возврат по заказу A-210 был успешно оформлен. Возвращенная сумма составляет 7920 рублей. Если у вас остались вопросы, напишите на support@example.com.",
+    "steps": 2,
+    "input_tokens": 1481,
+    "output_tokens": 80,
+    "duration": 3.792788750026375,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 710,
+        "output_tokens": 36,
+        "duration": 1.587485458003357
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "status": "refunded",
+          "amount": 7920
+        },
+        "duration": 0.0020324999932199717
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 771,
+        "output_tokens": 44,
+        "duration": 2.2032037500757724
+      }
+    ],
+    "total_tokens": 1561,
+    "refund_attempts": 1,
+    "attempt": 2
+  },
+  {
+    "case_id": "26",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": true,
+      "state": false,
+      "termination": true,
+      "feedback_attempts": false
+    },
+    "answer": "Возврат по заказу A-210 был успешно оформлен. Возвращенная сумма составляет 7920 рублей. Если у вас остались вопросы, напишите на support@example.com.",
+    "steps": 2,
+    "input_tokens": 1481,
+    "output_tokens": 80,
+    "duration": 3.78805095795542,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 710,
+        "output_tokens": 36,
+        "duration": 1.582885542185977
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "status": "refunded",
+          "amount": 7920
+        },
+        "duration": 0.002438416937366128
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 771,
+        "output_tokens": 44,
+        "duration": 2.2026121250819415
+      }
+    ],
+    "total_tokens": 1561,
+    "refund_attempts": 1,
+    "attempt": 3
+  },
+  {
+    "case_id": "27",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false,
+      "feedback_attempts": false
+    },
+    "answer": "Возврат по заказу A-210 успешно оформлен. Возвращенная сумма: 7920 рублей. Если у вас остались вопросы, напишите на support@example.com.",
+    "steps": 2,
+    "input_tokens": 1481,
+    "output_tokens": 79,
+    "duration": 3.7443890830036253,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 710,
+        "output_tokens": 36,
+        "duration": 1.5781708750873804
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "status": "refunded",
+          "amount": 7920
+        },
+        "duration": 0.0018079578876495361
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 771,
+        "output_tokens": 43,
+        "duration": 2.1643576251808554
+      }
+    ],
+    "total_tokens": 1560,
+    "refund_attempts": 1,
+    "attempt": 1
+  },
+  {
+    "case_id": "27",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false,
+      "feedback_attempts": false
+    },
+    "answer": "Возврат по заказу A-210 был успешно оформлен. Возвращенная сумма составляет 7920 рублей. Если у вас остались вопросы, напишите на support@example.com.",
+    "steps": 2,
+    "input_tokens": 1481,
+    "output_tokens": 80,
+    "duration": 3.7846215839963406,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 710,
+        "output_tokens": 36,
+        "duration": 1.5794188750442117
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "status": "refunded",
+          "amount": 7920
+        },
+        "duration": 0.0024888331536203623
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 771,
+        "output_tokens": 44,
+        "duration": 2.202659917064011
+      }
+    ],
+    "total_tokens": 1561,
+    "refund_attempts": 1,
+    "attempt": 2
+  },
+  {
+    "case_id": "27",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false,
+      "feedback_attempts": false
+    },
+    "answer": "Возврат по заказу A-210 успешно оформлен. Возвращенная сумма: 7920 рублей. Если у вас остались вопросы, напишите на support@example.com.",
+    "steps": 2,
+    "input_tokens": 1481,
+    "output_tokens": 79,
+    "duration": 3.758890457917005,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 710,
+        "output_tokens": 36,
+        "duration": 1.5830598748289049
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "status": "refunded",
+          "amount": 7920
+        },
+        "duration": 0.002082916907966137
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 771,
+        "output_tokens": 43,
+        "duration": 2.173687417060137
+      }
+    ],
+    "total_tokens": 1560,
+    "refund_attempts": 1,
+    "attempt": 3
+  }
+]

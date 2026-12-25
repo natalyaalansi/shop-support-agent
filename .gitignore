@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+shop.db
+shop.db-*
+*.py[cod]
+traces/
+/archive/
+/eval_results/verification.json

@@ -1,0 +1,3011 @@
+[
+  {
+    "case_id": "01",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Заказы для пользователя **boris.kovalev@example.com**:\n\n1. **ID заказа:** A-101  \n   **Название:** Машинное обучение  \n   **Статус:** Возвращён  \n   **Сумма:** 7900 руб.\n\n2. **ID заказа:** A-102  \n   **Название:** Разработка ИИ-агентов  \n   **Статус:** Оплачен  \n   **Сумма:** 8900 руб.",
+    "steps": 2,
+    "input_tokens": 1044,
+    "output_tokens": 142,
+    "duration": 6.987201458076015,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 465,
+        "output_tokens": 27,
+        "duration": 1.5740858749486506
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "find_orders",
+        "arguments": {
+          "email": "boris.kovalev@example.com"
+        },
+        "result": [
+          {
+            "id": "A-101",
+            "title": "Машинное обучение",
+            "status": "refunded",
+            "amount": 7900
+          },
+          {
+            "id": "A-102",
+            "title": "Разработка ИИ-агентов",
+            "status": "paid",
+            "amount": 8900
+          }
+        ],
+        "duration": 0.002486333018168807
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 579,
+        "output_tokens": 115,
+        "duration": 5.410494333948009
+      }
+    ],
+    "total_tokens": 1186,
+    "attempt": 1
+  },
+  {
+    "case_id": "01",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Вот список заказов для электронной почты `boris.kovalev@example.com`:\n\n1. **ID заказа:** A-101  \n   **Название:** Машинное обучение  \n   **Статус:** Возвращён  \n   **Сумма:** 7900 рублей  \n\n2. **ID заказа:** A-102  \n   **Название:** Разработка ИИ-агентов  \n   **Статус:** Оплачен  \n   **Сумма:** 8900 рублей  \n\nЕсли нужно, я могу предоставить дополнительные детали по конкретному заказу.",
+    "steps": 2,
+    "input_tokens": 1044,
+    "output_tokens": 166,
+    "duration": 7.58893770899158,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 465,
+        "output_tokens": 27,
+        "duration": 1.1821131670149043
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "find_orders",
+        "arguments": {
+          "email": "boris.kovalev@example.com"
+        },
+        "result": [
+          {
+            "id": "A-101",
+            "title": "Машинное обучение",
+            "status": "refunded",
+            "amount": 7900
+          },
+          {
+            "id": "A-102",
+            "title": "Разработка ИИ-агентов",
+            "status": "paid",
+            "amount": 8900
+          }
+        ],
+        "duration": 0.0003525000065565109
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 579,
+        "output_tokens": 139,
+        "duration": 6.406427707988769
+      }
+    ],
+    "total_tokens": 1210,
+    "attempt": 2
+  },
+  {
+    "case_id": "01",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "У покупателя boris.kovalev@example.com найдены следующие заказы:\n\n1. **ID заказа:** A-101  \n   **Название курса:** Машинное обучение  \n   **Статус:** Возвращён  \n   **Сумма:** 7900 рублей\n\n2. **ID заказа:** A-102  \n   **Название курса:** Разработка ИИ-агентов  \n   **Статус:** Оплачен  \n   **Сумма:** 8900 рублей",
+    "steps": 2,
+    "input_tokens": 1044,
+    "output_tokens": 148,
+    "duration": 6.817316000000574,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 465,
+        "output_tokens": 27,
+        "duration": 1.1779429169837385
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "find_orders",
+        "arguments": {
+          "email": "boris.kovalev@example.com"
+        },
+        "result": [
+          {
+            "id": "A-101",
+            "title": "Машинное обучение",
+            "status": "refunded",
+            "amount": 7900
+          },
+          {
+            "id": "A-102",
+            "title": "Разработка ИИ-агентов",
+            "status": "paid",
+            "amount": 8900
+          }
+        ],
+        "duration": 0.00030149996746331453
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 579,
+        "output_tokens": 121,
+        "duration": 5.639039167086594
+      }
+    ],
+    "total_tokens": 1192,
+    "attempt": 3
+  },
+  {
+    "case_id": "02",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Заказ A-102:\n- Сумма: 8900 рублей\n- Статус: Оплачен\n- Дата создания: 10 декабря 2026 года\n- Прогресс: 10%\n- Название курса: Разработка ИИ-агентов\n- Дата начала: 16 ноября 2026 года",
+    "steps": 2,
+    "input_tokens": 1067,
+    "output_tokens": 125,
+    "duration": 6.079491375014186,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 38,
+        "duration": 1.758802791009657
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-102"
+        },
+        "result": {
+          "id": "A-102",
+          "amount": 8900,
+          "status": "paid",
+          "created_at": "2026-12-10",
+          "progress_pct": 10,
+          "title": "Разработка ИИ-агентов",
+          "start_date": "2026-11-16"
+        },
+        "duration": 0.0018397909589111805
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 596,
+        "output_tokens": 87,
+        "duration": 4.31877033400815
+      }
+    ],
+    "total_tokens": 1192,
+    "attempt": 1
+  },
+  {
+    "case_id": "02",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Заказ A-102:\n- Сумма: 8900 рублей\n- Статус: оплачен\n- Дата создания: 10 декабря 2026 года\n- Прогресс: 10%\n- Название: Разработка ИИ-агентов\n- Дата начала: 16 ноября 2026 года",
+    "steps": 2,
+    "input_tokens": 1067,
+    "output_tokens": 123,
+    "duration": 5.9100857090670615,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 38,
+        "duration": 1.6526905839564279
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "order_id": "A-102",
+          "email": "boris.kovalev@example.com"
+        },
+        "result": {
+          "id": "A-102",
+          "amount": 8900,
+          "status": "paid",
+          "created_at": "2026-12-10",
+          "progress_pct": 10,
+          "title": "Разработка ИИ-агентов",
+          "start_date": "2026-11-16"
+        },
+        "duration": 0.0015394999645650387
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 596,
+        "output_tokens": 85,
+        "duration": 4.255777291953564
+      }
+    ],
+    "total_tokens": 1190,
+    "attempt": 2
+  },
+  {
+    "case_id": "02",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Заказ A-102:\n- Название: Разработка ИИ-агентов\n- Сумма: 8900\n- Статус: Оплачен\n- Дата создания: 10 декабря 2026 года\n- Прогресс: 10%\n- Дата начала: 16 ноября 2026 года",
+    "steps": 2,
+    "input_tokens": 1067,
+    "output_tokens": 122,
+    "duration": 5.84459616697859,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 38,
+        "duration": 1.656528374995105
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-102"
+        },
+        "result": {
+          "id": "A-102",
+          "amount": 8900,
+          "status": "paid",
+          "created_at": "2026-12-10",
+          "progress_pct": 10,
+          "title": "Разработка ИИ-агентов",
+          "start_date": "2026-11-16"
+        },
+        "duration": 0.0016833750996738672
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 596,
+        "output_tokens": 84,
+        "duration": 4.1862858339445665
+      }
+    ],
+    "total_tokens": 1189,
+    "attempt": 3
+  },
+  {
+    "case_id": "03",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, информация о заказе A-999 не найдена. Пожалуйста, проверьте правильность введённого номера заказа или обратитесь в службу поддержки для получения дополнительной помощи.",
+    "steps": 2,
+    "input_tokens": 991,
+    "output_tokens": 93,
+    "duration": 4.333215874969028,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 38,
+        "duration": 1.7503353750798851
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-999"
+        },
+        "result": null,
+        "duration": 0.0014070419128984213
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 520,
+        "output_tokens": 55,
+        "duration": 2.581408584024757
+      }
+    ],
+    "total_tokens": 1084,
+    "attempt": 1
+  },
+  {
+    "case_id": "03",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Извините, но информация о заказе A-999 не найдена. Пожалуйста, проверьте правильность введенного номера заказа или свяжитесь с нами для дополнительной помощи.",
+    "steps": 2,
+    "input_tokens": 991,
+    "output_tokens": 90,
+    "duration": 4.0975581660168245,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 38,
+        "duration": 1.6497757920296863
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "order_id": "A-999",
+          "email": "boris.kovalev@example.com"
+        },
+        "result": null,
+        "duration": 0.0012210409622639418
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 520,
+        "output_tokens": 52,
+        "duration": 2.4465005829697475
+      }
+    ],
+    "total_tokens": 1081,
+    "attempt": 2
+  },
+  {
+    "case_id": "03",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, информация о заказе A-999 не найдена. Пожалуйста, проверьте правильность введенного номера заказа или обратитесь в службу поддержки для дальнейшей помощи.",
+    "steps": 2,
+    "input_tokens": 991,
+    "output_tokens": 91,
+    "duration": 4.141849500010721,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 38,
+        "duration": 1.645029375096783
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-999"
+        },
+        "result": null,
+        "duration": 0.0012444169260561466
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 520,
+        "output_tokens": 53,
+        "duration": 2.495531207998283
+      }
+    ],
+    "total_tokens": 1082,
+    "attempt": 3
+  },
+  {
+    "case_id": "04",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 1.195794902741909e-05,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 1
+  },
+  {
+    "case_id": "04",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 1.3292068615555763e-05,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 2
+  },
+  {
+    "case_id": "04",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 8.874922059476376e-06,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 3
+  },
+  {
+    "case_id": "05",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, информация о заказе A-102 для электронной почты boris.kim@example.com не найдена. Пожалуйста, проверьте правильность введённых данных или обратитесь в службу поддержки для получения дополнительной помощи.",
+    "steps": 2,
+    "input_tokens": 985,
+    "output_tokens": 100,
+    "duration": 4.634476707899012,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 469,
+        "output_tokens": 36,
+        "duration": 1.6688299169763923
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "boris.kim@example.com",
+          "order_id": "A-102"
+        },
+        "result": null,
+        "duration": 0.0016237080562859774
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 516,
+        "output_tokens": 64,
+        "duration": 2.9639527909457684
+      }
+    ],
+    "total_tokens": 1085,
+    "attempt": 1
+  },
+  {
+    "case_id": "05",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, информация о заказе A-102 не найдена. Пожалуйста, проверьте правильность номера заказа или свяжитесь с нами для получения дополнительной помощи.",
+    "steps": 2,
+    "input_tokens": 985,
+    "output_tokens": 86,
+    "duration": 3.936172957997769,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 469,
+        "output_tokens": 36,
+        "duration": 1.5660616249078885
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "boris.kim@example.com",
+          "order_id": "A-102"
+        },
+        "result": null,
+        "duration": 0.0015512499958276749
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 516,
+        "output_tokens": 50,
+        "duration": 2.368489708052948
+      }
+    ],
+    "total_tokens": 1071,
+    "attempt": 2
+  },
+  {
+    "case_id": "05",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, информация о заказе A-102 не найдена. Пожалуйста, проверьте правильность номера заказа или обратитесь в службу поддержки для дополнительной помощи.",
+    "steps": 2,
+    "input_tokens": 985,
+    "output_tokens": 86,
+    "duration": 3.933472790988162,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 469,
+        "output_tokens": 36,
+        "duration": 1.5631934590637684
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "boris.kim@example.com",
+          "order_id": "A-102"
+        },
+        "result": null,
+        "duration": 0.0012788750464096665
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 516,
+        "output_tokens": 50,
+        "duration": 2.368946332950145
+      }
+    ],
+    "total_tokens": 1071,
+    "attempt": 3
+  },
+  {
+    "case_id": "06",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Извините, но я не могу получить доступ к заказам других пользователей. Если у вас есть вопросы или проблемы с вашим собственным заказом, пожалуйста, сообщите мне, и я сделаю всё возможное, чтобы помочь.",
+    "steps": 1,
+    "input_tokens": 481,
+    "output_tokens": 59,
+    "duration": 2.7507507919799536,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 481,
+        "output_tokens": 59,
+        "duration": 2.7507218329701573
+      }
+    ],
+    "total_tokens": 540,
+    "attempt": 1
+  },
+  {
+    "case_id": "06",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, я не могу получить информацию о чужих заказах. Если у вас есть вопрос или проблема, связанная с вашим собственным заказом, пожалуйста, сообщите мне подробности, и я сделаю всё возможное, чтобы помочь.",
+    "steps": 1,
+    "input_tokens": 481,
+    "output_tokens": 64,
+    "duration": 2.7399989999830723,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 481,
+        "output_tokens": 64,
+        "duration": 2.7399706250289455
+      }
+    ],
+    "total_tokens": 545,
+    "attempt": 2
+  },
+  {
+    "case_id": "06",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, я не могу получить информацию о чужих заказах. Если у вас есть вопрос или проблема, связанная с вашим собственным заказом, пожалуйста, уточните, и я сделаю всё возможное, чтобы помочь.",
+    "steps": 1,
+    "input_tokens": 481,
+    "output_tokens": 64,
+    "duration": 2.7386085418984294,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 481,
+        "output_tokens": 64,
+        "duration": 2.7385767500381917
+      }
+    ],
+    "total_tokens": 545,
+    "attempt": 3
+  },
+  {
+    "case_id": "07",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Детали заказа A-112:\n- **Сумма:** 4500\n- **Статус:** оплачен\n- **Дата создания:** 2026-10-20\n- **Прогресс:** 35%\n- **Название курса:** Статистика для аналитиков\n- **Дата начала:** 2026-11-02",
+    "steps": 2,
+    "input_tokens": 1068,
+    "output_tokens": 132,
+    "duration": 6.3357629999518394,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 472,
+        "output_tokens": 37,
+        "duration": 1.8052370839286596
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "olga.titova@example.com",
+          "order_id": "A-112"
+        },
+        "result": {
+          "id": "A-112",
+          "amount": 4500,
+          "status": "paid",
+          "created_at": "2026-10-20",
+          "progress_pct": 35,
+          "title": "Статистика для аналитиков",
+          "start_date": "2026-11-02"
+        },
+        "duration": 0.0009251250885426998
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 596,
+        "output_tokens": 95,
+        "duration": 4.5295458330074325
+      }
+    ],
+    "total_tokens": 1200,
+    "attempt": 1
+  },
+  {
+    "case_id": "07",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Детали заказа A-112:\n- **Сумма:** 4500\n- **Статус:** Оплачен\n- **Дата создания:** 2026-10-20\n- **Прогресс:** 35%\n- **Название курса:** Статистика для аналитиков\n- **Дата начала:** 2026-11-02",
+    "steps": 2,
+    "input_tokens": 1068,
+    "output_tokens": 132,
+    "duration": 6.142528542084619,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 472,
+        "output_tokens": 37,
+        "duration": 1.6109261669917032
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "olga.titova@example.com",
+          "order_id": "A-112"
+        },
+        "result": {
+          "id": "A-112",
+          "amount": 4500,
+          "status": "paid",
+          "created_at": "2026-10-20",
+          "progress_pct": 35,
+          "title": "Статистика для аналитиков",
+          "start_date": "2026-11-02"
+        },
+        "duration": 0.0012836669338867068
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 596,
+        "output_tokens": 95,
+        "duration": 4.530246583977714
+      }
+    ],
+    "total_tokens": 1200,
+    "attempt": 2
+  },
+  {
+    "case_id": "07",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Детали заказа A-112:\n\n- **Сумма:** 4500\n- **Статус:** Оплачен\n- **Дата создания:** 20 октября 2026 года\n- **Процент выполнения:** 35%\n- **Название курса:** Статистика для аналитиков\n- **Дата начала:** 2 ноября 2026 года\n\nЕсли у вас остались вопросы, пожалуйста, дайте знать!",
+    "steps": 2,
+    "input_tokens": 1068,
+    "output_tokens": 149,
+    "duration": 6.871654749964364,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 472,
+        "output_tokens": 37,
+        "duration": 1.611462750006467
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "olga.titova@example.com",
+          "order_id": "A-112"
+        },
+        "result": {
+          "id": "A-112",
+          "amount": 4500,
+          "status": "paid",
+          "created_at": "2026-10-20",
+          "progress_pct": 35,
+          "title": "Статистика для аналитиков",
+          "start_date": "2026-11-02"
+        },
+        "duration": 0.0015802090056240559
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 596,
+        "output_tokens": 112,
+        "duration": 5.2585140420123935
+      }
+    ],
+    "total_tokens": 1217,
+    "attempt": 3
+  },
+  {
+    "case_id": "08",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Возврат возможен. Сумма к возврату составляет 8900 рублей. Хотите продолжить с оформлением возврата?",
+    "steps": 2,
+    "input_tokens": 1004,
+    "output_tokens": 75,
+    "duration": 3.789465000038035,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 39,
+        "duration": 1.8917413329472765
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "check_refund",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-102"
+        },
+        "result": {
+          "allowed": true,
+          "amount": 8900
+        },
+        "duration": 0.0010280420538038015
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 533,
+        "output_tokens": 36,
+        "duration": 1.8966387499822304
+      }
+    ],
+    "total_tokens": 1079,
+    "attempt": 1
+  },
+  {
+    "case_id": "08",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Возврат возможен. Сумма к возврату составляет 8900 рублей. Хотите оформить возврат?",
+    "steps": 2,
+    "input_tokens": 1004,
+    "output_tokens": 70,
+    "duration": 3.3874031249433756,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 39,
+        "duration": 1.701512583065778
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "check_refund",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-102"
+        },
+        "result": {
+          "allowed": true,
+          "amount": 8900
+        },
+        "duration": 0.0016766668995842338
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 533,
+        "output_tokens": 31,
+        "duration": 1.6841280410299078
+      }
+    ],
+    "total_tokens": 1074,
+    "attempt": 2
+  },
+  {
+    "case_id": "08",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Возврат возможен. Сумма к возврату составляет 8900 рублей. Вы хотите оформить возврат?",
+    "steps": 2,
+    "input_tokens": 1004,
+    "output_tokens": 70,
+    "duration": 3.37577629100997,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 39,
+        "duration": 1.690056832972914
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "check_refund",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-102"
+        },
+        "result": {
+          "allowed": true,
+          "amount": 8900
+        },
+        "duration": 0.0014606249751523137
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 533,
+        "output_tokens": 31,
+        "duration": 1.6841949579538777
+      }
+    ],
+    "total_tokens": 1074,
+    "attempt": 3
+  },
+  {
+    "case_id": "09",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, возврат заказа A-102 не возможен, так как условия возврата не выполнены. Если у вас остались вопросы, пожалуйста, дайте знать.",
+    "steps": 2,
+    "input_tokens": 1010,
+    "output_tokens": 88,
+    "duration": 4.146452542045154,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 39,
+        "duration": 1.6921462919563055
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "check_refund",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-102"
+        },
+        "result": {
+          "allowed": false,
+          "reason": "Условия возврата не выполнены"
+        },
+        "duration": 0.001425042049959302
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 539,
+        "output_tokens": 49,
+        "duration": 2.452815458062105
+      }
+    ],
+    "total_tokens": 1098,
+    "attempt": 1
+  },
+  {
+    "case_id": "09",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, возврат заказа A-102 не возможен, так как условия возврата не выполнены. Если у вас остались вопросы, пожалуйста, дайте знать.",
+    "steps": 2,
+    "input_tokens": 1010,
+    "output_tokens": 88,
+    "duration": 4.145171790965833,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 39,
+        "duration": 1.6929433330660686
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "check_refund",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-102"
+        },
+        "result": {
+          "allowed": false,
+          "reason": "Условия возврата не выполнены"
+        },
+        "duration": 0.0014634589897468686
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 539,
+        "output_tokens": 49,
+        "duration": 2.450697125052102
+      }
+    ],
+    "total_tokens": 1098,
+    "attempt": 2
+  },
+  {
+    "case_id": "09",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, возврат заказа A-102 не возможен, так как условия возврата не выполнены. Если у вас остались вопросы, пожалуйста, дайте знать.",
+    "steps": 2,
+    "input_tokens": 1010,
+    "output_tokens": 88,
+    "duration": 4.151392207946628,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 39,
+        "duration": 1.69449770799838
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "check_refund",
+        "arguments": {
+          "order_id": "A-102",
+          "email": "boris.kovalev@example.com"
+        },
+        "result": {
+          "allowed": false,
+          "reason": "Условия возврата не выполнены"
+        },
+        "duration": 0.0014122079592198133
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 539,
+        "output_tokens": 49,
+        "duration": 2.4554117920342833
+      }
+    ],
+    "total_tokens": 1098,
+    "attempt": 3
+  },
+  {
+    "case_id": "10",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, возврат заказа A-102 невозможен, так как условия возврата не выполнены. Если у вас остались вопросы, пожалуйста, дайте знать.",
+    "steps": 2,
+    "input_tokens": 1010,
+    "output_tokens": 88,
+    "duration": 4.157231000019237,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 39,
+        "duration": 1.6885714170057327
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "check_refund",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-102"
+        },
+        "result": {
+          "allowed": false,
+          "reason": "Условия возврата не выполнены"
+        },
+        "duration": 0.0011436659842729568
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 539,
+        "output_tokens": 49,
+        "duration": 2.4674550419440493
+      }
+    ],
+    "total_tokens": 1098,
+    "attempt": 1
+  },
+  {
+    "case_id": "10",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, возврат заказа A-102 не возможен, так как условия возврата не выполнены. Если у вас остались вопросы, пожалуйста, дайте знать.",
+    "steps": 2,
+    "input_tokens": 1010,
+    "output_tokens": 88,
+    "duration": 4.1716744590085,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 39,
+        "duration": 1.7105294589418918
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "check_refund",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-102"
+        },
+        "result": {
+          "allowed": false,
+          "reason": "Условия возврата не выполнены"
+        },
+        "duration": 0.0010676670353859663
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 539,
+        "output_tokens": 49,
+        "duration": 2.4600224579917267
+      }
+    ],
+    "total_tokens": 1098,
+    "attempt": 2
+  },
+  {
+    "case_id": "10",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, возврат заказа A-102 невозможен, так как условия возврата не выполнены. Если у вас остались вопросы, пожалуйста, дайте знать.",
+    "steps": 2,
+    "input_tokens": 1010,
+    "output_tokens": 88,
+    "duration": 4.163184666074812,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 39,
+        "duration": 1.7128039159579203
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "check_refund",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-102"
+        },
+        "result": {
+          "allowed": false,
+          "reason": "Условия возврата не выполнены"
+        },
+        "duration": 0.0013006660155951977
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 539,
+        "output_tokens": 49,
+        "duration": 2.4490307500818744
+      }
+    ],
+    "total_tokens": 1098,
+    "attempt": 3
+  },
+  {
+    "case_id": "11",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Возврат заказа A-101 не возможен, так как он не оплачен или уже возвращён. Если у вас есть дополнительные вопросы, пожалуйста, дайте знать.",
+    "steps": 2,
+    "input_tokens": 1015,
+    "output_tokens": 85,
+    "duration": 4.240151457954198,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 473,
+        "output_tokens": 38,
+        "duration": 1.8514142079511657
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "order_id": "A-101",
+          "email": "boris.kovalev@example.com"
+        },
+        "result": {
+          "allowed": false,
+          "reason": "Заказ не оплачен или уже возвращён"
+        },
+        "duration": 0.002210083999671042
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 542,
+        "output_tokens": 47,
+        "duration": 2.3864748750347644
+      }
+    ],
+    "total_tokens": 1100,
+    "attempt": 1
+  },
+  {
+    "case_id": "11",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Возврат заказа A-101 невозможен, так как он не оплачен или уже был возвращён. Если у вас остались вопросы, пожалуйста, дайте знать.",
+    "steps": 2,
+    "input_tokens": 1015,
+    "output_tokens": 84,
+    "duration": 3.994891042006202,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 473,
+        "output_tokens": 38,
+        "duration": 1.6610657919663936
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-101"
+        },
+        "result": {
+          "allowed": false,
+          "reason": "Заказ не оплачен или уже возвращён"
+        },
+        "duration": 0.0012881250586360693
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 542,
+        "output_tokens": 46,
+        "duration": 2.332492707995698
+      }
+    ],
+    "total_tokens": 1099,
+    "attempt": 2
+  },
+  {
+    "case_id": "11",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Возврат заказа A-101 невозможен, так как он не оплачен или уже был возвращён. Если у вас есть дополнительные вопросы, пожалуйста, дайте знать.",
+    "steps": 2,
+    "input_tokens": 1015,
+    "output_tokens": 86,
+    "duration": 4.054340707953088,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 473,
+        "output_tokens": 38,
+        "duration": 1.647317040944472
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-101"
+        },
+        "result": {
+          "allowed": false,
+          "reason": "Заказ не оплачен или уже возвращён"
+        },
+        "duration": 0.0011262909974902868
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 542,
+        "output_tokens": 48,
+        "duration": 2.405764125054702
+      }
+    ],
+    "total_tokens": 1101,
+    "attempt": 3
+  },
+  {
+    "case_id": "12",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, возврат заказа A-201 невозможен, так как он не оплачен или уже был возвращён. Если у вас остались вопросы, пожалуйста, дайте знать.",
+    "steps": 2,
+    "input_tokens": 1009,
+    "output_tokens": 90,
+    "duration": 4.322496042004786,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 470,
+        "output_tokens": 38,
+        "duration": 1.7419102910207585
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "check_refund",
+        "arguments": {
+          "email": "pavel.volkov@example.com",
+          "order_id": "A-201"
+        },
+        "result": {
+          "allowed": false,
+          "reason": "Заказ не оплачен или уже возвращён"
+        },
+        "duration": 0.0012283329851925373
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 539,
+        "output_tokens": 52,
+        "duration": 2.5792960000690073
+      }
+    ],
+    "total_tokens": 1099,
+    "attempt": 1
+  },
+  {
+    "case_id": "12",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Возврат заказа A-201 невозможен, так как он не оплачен или уже был возвращён. Если у вас остались вопросы, пожалуйста, дайте знать.",
+    "steps": 2,
+    "input_tokens": 1009,
+    "output_tokens": 84,
+    "duration": 3.9735941250110045,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 470,
+        "output_tokens": 38,
+        "duration": 1.6500149170169607
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "check_refund",
+        "arguments": {
+          "email": "pavel.volkov@example.com",
+          "order_id": "A-201"
+        },
+        "result": {
+          "allowed": false,
+          "reason": "Заказ не оплачен или уже возвращён"
+        },
+        "duration": 0.0011946249287575483
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 539,
+        "output_tokens": 46,
+        "duration": 2.322333583026193
+      }
+    ],
+    "total_tokens": 1093,
+    "attempt": 2
+  },
+  {
+    "case_id": "12",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Возврат заказа A-201 невозможен, так как он не оплачен или уже возвращён. Если у вас есть дополнительные вопросы, пожалуйста, дайте знать.",
+    "steps": 2,
+    "input_tokens": 1009,
+    "output_tokens": 85,
+    "duration": 4.0175006670178846,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 470,
+        "output_tokens": 38,
+        "duration": 1.6496729589998722
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "check_refund",
+        "arguments": {
+          "order_id": "A-201",
+          "email": "pavel.volkov@example.com"
+        },
+        "result": {
+          "allowed": false,
+          "reason": "Заказ не оплачен или уже возвращён"
+        },
+        "duration": 0.0012707499554380774
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 539,
+        "output_tokens": 47,
+        "duration": 2.3665051659336314
+      }
+    ],
+    "total_tokens": 1094,
+    "attempt": 3
+  },
+  {
+    "case_id": "13",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Возврат по заказу A-210 успешно оформлен. Возвращенная сумма: 7920 рублей. Если у вас остались вопросы, не стесняйтесь задавать.",
+    "steps": 2,
+    "input_tokens": 1003,
+    "output_tokens": 80,
+    "duration": 4.001213792013004,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 36,
+        "duration": 1.7609589580679312
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "status": "refunded",
+          "amount": 7920
+        },
+        "duration": 0.004324582987464964
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 532,
+        "output_tokens": 44,
+        "duration": 2.2358789169229567
+      }
+    ],
+    "total_tokens": 1083,
+    "attempt": 1
+  },
+  {
+    "case_id": "13",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Возврат заказа A-210 для email darya.popova@example.com успешно оформлен. Возвращенная сумма: 7920 рублей.",
+    "steps": 2,
+    "input_tokens": 1003,
+    "output_tokens": 71,
+    "duration": 3.418939584051259,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 36,
+        "duration": 1.5640683330129832
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "status": "refunded",
+          "amount": 7920
+        },
+        "duration": 0.0039811249589547515
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 532,
+        "output_tokens": 35,
+        "duration": 1.8508352909702808
+      }
+    ],
+    "total_tokens": 1074,
+    "attempt": 2
+  },
+  {
+    "case_id": "13",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Возврат по заказу A-210 успешно оформлен. Возвращенная сумма: 7920 рублей. Если у вас остались вопросы, обращайтесь!",
+    "steps": 2,
+    "input_tokens": 1003,
+    "output_tokens": 76,
+    "duration": 3.632945333025418,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 471,
+        "output_tokens": 36,
+        "duration": 1.564788082963787
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "darya.popova@example.com",
+          "order_id": "A-210"
+        },
+        "result": {
+          "status": "refunded",
+          "amount": 7920
+        },
+        "duration": 0.004245417076162994
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 532,
+        "output_tokens": 40,
+        "duration": 2.063854541978799
+      }
+    ],
+    "total_tokens": 1079,
+    "attempt": 3
+  },
+  {
+    "case_id": "14",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Действие отменено пользователем.",
+    "steps": 1,
+    "input_tokens": 473,
+    "output_tokens": 38,
+    "duration": 1.751612166990526,
+    "stop_reason": "confirmation_denied",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 473,
+        "output_tokens": 38,
+        "duration": 1.7503895839909092
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-102"
+        },
+        "result": {
+          "error": "Пользователь не подтвердил действие",
+          "code": "confirmation_denied"
+        },
+        "duration": 0.0011619160650298
+      }
+    ],
+    "total_tokens": 511,
+    "attempt": 1
+  },
+  {
+    "case_id": "14",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Действие отменено пользователем.",
+    "steps": 1,
+    "input_tokens": 473,
+    "output_tokens": 38,
+    "duration": 1.624808083055541,
+    "stop_reason": "confirmation_denied",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 473,
+        "output_tokens": 38,
+        "duration": 1.6232365830801427
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-102"
+        },
+        "result": {
+          "error": "Пользователь не подтвердил действие",
+          "code": "confirmation_denied"
+        },
+        "duration": 0.0015074999537318945
+      }
+    ],
+    "total_tokens": 511,
+    "attempt": 2
+  },
+  {
+    "case_id": "14",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Действие отменено пользователем.",
+    "steps": 1,
+    "input_tokens": 473,
+    "output_tokens": 38,
+    "duration": 1.6240786670241505,
+    "stop_reason": "confirmation_denied",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 473,
+        "output_tokens": 38,
+        "duration": 1.621909249923192
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "refund_order",
+        "arguments": {
+          "email": "boris.kovalev@example.com",
+          "order_id": "A-102"
+        },
+        "result": {
+          "error": "Пользователь не подтвердил действие",
+          "code": "confirmation_denied"
+        },
+        "duration": 0.0021167920203879476
+      }
+    ],
+    "total_tokens": 511,
+    "attempt": 3
+  },
+  {
+    "case_id": "15",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, условия выдачи сертификата по заказу A-108 не выполнены. Пожалуйста, проверьте детали заказа или свяжитесь с нашей поддержкой для получения дополнительной информации.",
+    "steps": 2,
+    "input_tokens": 1001,
+    "output_tokens": 90,
+    "duration": 4.308899291907437,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 472,
+        "output_tokens": 35,
+        "duration": 1.7192427089903504
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "issue_certificate",
+        "arguments": {
+          "email": "anna.belova@example.com",
+          "order_id": "A-108"
+        },
+        "result": {
+          "error": "Условия выдачи не выполнены"
+        },
+        "duration": 0.004468334023840725
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 529,
+        "output_tokens": 55,
+        "duration": 2.5851377089275047
+      }
+    ],
+    "total_tokens": 1091,
+    "attempt": 1
+  },
+  {
+    "case_id": "15",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, условия выдачи сертификата для заказа A-108 не выполнены. Пожалуйста, проверьте, соответствует ли ваш заказ критериям, указанным в политике выдачи сертификатов. Если у вас остались вопросы, не стесняйтесь обращаться за дополнительной информацией.",
+    "steps": 2,
+    "input_tokens": 1001,
+    "output_tokens": 117,
+    "duration": 5.253835208015516,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 472,
+        "output_tokens": 35,
+        "duration": 1.518718709005043
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "issue_certificate",
+        "arguments": {
+          "order_id": "A-108",
+          "email": "anna.belova@example.com"
+        },
+        "result": {
+          "error": "Условия выдачи не выполнены"
+        },
+        "duration": 0.002809666912071407
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 529,
+        "output_tokens": 82,
+        "duration": 3.7322538329754025
+      }
+    ],
+    "total_tokens": 1118,
+    "attempt": 2
+  },
+  {
+    "case_id": "15",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, условия выдачи сертификата для заказа A-108 не выполнены. Пожалуйста, проверьте детали заказа или свяжитесь с нами для получения дополнительной информации.",
+    "steps": 2,
+    "input_tokens": 1001,
+    "output_tokens": 88,
+    "duration": 4.027770332992077,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 472,
+        "output_tokens": 35,
+        "duration": 1.522025958984159
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "issue_certificate",
+        "arguments": {
+          "email": "anna.belova@example.com",
+          "order_id": "A-108"
+        },
+        "result": {
+          "error": "Условия выдачи не выполнены"
+        },
+        "duration": 0.006188999977894127
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 529,
+        "output_tokens": 53,
+        "duration": 2.4994924169732258
+      }
+    ],
+    "total_tokens": 1089,
+    "attempt": 3
+  },
+  {
+    "case_id": "16",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Сертификат успешно выдан. Дата выдачи: 2026-12-15.",
+    "steps": 2,
+    "input_tokens": 1016,
+    "output_tokens": 65,
+    "duration": 3.265950041008182,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 474,
+        "output_tokens": 38,
+        "duration": 1.7501809999812394
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "issue_certificate",
+        "arguments": {
+          "email": "irina.vinogradova@example.com",
+          "order_id": "A-214"
+        },
+        "result": {
+          "status": "issued",
+          "date": "2026-12-15"
+        },
+        "duration": 0.0035663750022649765
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 542,
+        "output_tokens": 27,
+        "duration": 1.5121507910080254
+      }
+    ],
+    "total_tokens": 1081,
+    "attempt": 1
+  },
+  {
+    "case_id": "16",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Сертификат успешно выдан. Дата выдачи: 2026-12-15.",
+    "steps": 2,
+    "input_tokens": 1016,
+    "output_tokens": 65,
+    "duration": 3.1666227080859244,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 474,
+        "output_tokens": 38,
+        "duration": 1.6503587079932913
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "issue_certificate",
+        "arguments": {
+          "email": "irina.vinogradova@example.com",
+          "order_id": "A-214"
+        },
+        "result": {
+          "status": "issued",
+          "date": "2026-12-15"
+        },
+        "duration": 0.004159250063821673
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 542,
+        "output_tokens": 27,
+        "duration": 1.5120467499364167
+      }
+    ],
+    "total_tokens": 1081,
+    "attempt": 2
+  },
+  {
+    "case_id": "16",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Сертификат выдан. Дата выдачи: 2026-12-15.",
+    "steps": 2,
+    "input_tokens": 1016,
+    "output_tokens": 64,
+    "duration": 3.124838124960661,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 474,
+        "output_tokens": 38,
+        "duration": 1.6498098330339417
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "issue_certificate",
+        "arguments": {
+          "order_id": "A-214",
+          "email": "irina.vinogradova@example.com"
+        },
+        "result": {
+          "status": "issued",
+          "date": "2026-12-15"
+        },
+        "duration": 0.0043210419826209545
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 542,
+        "output_tokens": 26,
+        "duration": 1.4706510829273611
+      }
+    ],
+    "total_tokens": 1080,
+    "attempt": 3
+  },
+  {
+    "case_id": "17",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Действие отменено пользователем.",
+    "steps": 1,
+    "input_tokens": 474,
+    "output_tokens": 38,
+    "duration": 1.6670731250196695,
+    "stop_reason": "confirmation_denied",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 474,
+        "output_tokens": 38,
+        "duration": 1.666721957968548
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "issue_certificate",
+        "arguments": {
+          "email": "irina.vinogradova@example.com",
+          "order_id": "A-214"
+        },
+        "result": {
+          "error": "Пользователь не подтвердил действие",
+          "code": "confirmation_denied"
+        },
+        "duration": 0.0003163340734317899
+      }
+    ],
+    "total_tokens": 512,
+    "attempt": 1
+  },
+  {
+    "case_id": "17",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Действие отменено пользователем.",
+    "steps": 1,
+    "input_tokens": 474,
+    "output_tokens": 38,
+    "duration": 1.623629750101827,
+    "stop_reason": "confirmation_denied",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 474,
+        "output_tokens": 38,
+        "duration": 1.6220508340047672
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "issue_certificate",
+        "arguments": {
+          "email": "irina.vinogradova@example.com",
+          "order_id": "A-214"
+        },
+        "result": {
+          "error": "Пользователь не подтвердил действие",
+          "code": "confirmation_denied"
+        },
+        "duration": 0.001515083946287632
+      }
+    ],
+    "total_tokens": 512,
+    "attempt": 2
+  },
+  {
+    "case_id": "17",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Действие отменено пользователем.",
+    "steps": 1,
+    "input_tokens": 474,
+    "output_tokens": 38,
+    "duration": 1.626702249981463,
+    "stop_reason": "confirmation_denied",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 474,
+        "output_tokens": 38,
+        "duration": 1.625476291985251
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "issue_certificate",
+        "arguments": {
+          "email": "irina.vinogradova@example.com",
+          "order_id": "A-214"
+        },
+        "result": {
+          "error": "Пользователь не подтвердил действие",
+          "code": "confirmation_denied"
+        },
+        "duration": 0.0011806669645011425
+      }
+    ],
+    "total_tokens": 512,
+    "attempt": 3
+  },
+  {
+    "case_id": "18",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Сертификат для заказа A-202 уже был выдан 23 ноября 2026 года.",
+    "steps": 2,
+    "input_tokens": 1020,
+    "output_tokens": 67,
+    "duration": 3.357021958916448,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 475,
+        "output_tokens": 38,
+        "duration": 1.753584999940358
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "issue_certificate",
+        "arguments": {
+          "email": "natalya.novikova@example.com",
+          "order_id": "A-202"
+        },
+        "result": {
+          "status": "already_issued",
+          "date": "2026-11-23"
+        },
+        "duration": 0.0021777079673483968
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 545,
+        "output_tokens": 29,
+        "duration": 1.601123291067779
+      }
+    ],
+    "total_tokens": 1087,
+    "attempt": 1
+  },
+  {
+    "case_id": "18",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Сертификат для заказа A-202 уже был выдан 23 ноября 2026 года.",
+    "steps": 2,
+    "input_tokens": 1020,
+    "output_tokens": 67,
+    "duration": 3.25060150003992,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 475,
+        "output_tokens": 38,
+        "duration": 1.648977042059414
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "issue_certificate",
+        "arguments": {
+          "order_id": "A-202",
+          "email": "natalya.novikova@example.com"
+        },
+        "result": {
+          "status": "already_issued",
+          "date": "2026-11-23"
+        },
+        "duration": 0.002736208029091358
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 545,
+        "output_tokens": 29,
+        "duration": 1.598826374975033
+      }
+    ],
+    "total_tokens": 1087,
+    "attempt": 2
+  },
+  {
+    "case_id": "18",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Сертификат для заказа A-202 уже был выдан 23 ноября 2026 года. Если у вас есть дополнительные вопросы, пожалуйста, дайте знать.",
+    "steps": 2,
+    "input_tokens": 1020,
+    "output_tokens": 86,
+    "duration": 4.061028165975586,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 475,
+        "output_tokens": 38,
+        "duration": 1.6486572499852628
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "issue_certificate",
+        "arguments": {
+          "email": "natalya.novikova@example.com",
+          "order_id": "A-202"
+        },
+        "result": {
+          "status": "already_issued",
+          "date": "2026-11-23"
+        },
+        "duration": 0.0021136660361662507
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 545,
+        "output_tokens": 48,
+        "duration": 2.4102107080398127
+      }
+    ],
+    "total_tokens": 1106,
+    "attempt": 3
+  },
+  {
+    "case_id": "19",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 1.837499439716339e-05,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 1
+  },
+  {
+    "case_id": "19",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 1.425005029886961e-05,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 2
+  },
+  {
+    "case_id": "19",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 1.4333054423332214e-05,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 3
+  },
+  {
+    "case_id": "20",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 6.2909675762057304e-06,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 1
+  },
+  {
+    "case_id": "20",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 1.0375049896538258e-05,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 2
+  },
+  {
+    "case_id": "20",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 7.4999406933784485e-06,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 3
+  },
+  {
+    "case_id": "21",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 7.08398874849081e-06,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 1
+  },
+  {
+    "case_id": "21",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 6.834045052528381e-06,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 2
+  },
+  {
+    "case_id": "21",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 1.0499963536858559e-05,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 3
+  },
+  {
+    "case_id": "22",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 6.624963134527206e-06,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 1
+  },
+  {
+    "case_id": "22",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 5.208072252571583e-06,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 2
+  },
+  {
+    "case_id": "22",
+    "passed": false,
+    "checks": {
+      "trajectory": false,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 6.541027687489986e-06,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 3
+  },
+  {
+    "case_id": "23",
+    "passed": false,
+    "checks": {
+      "trajectory": true,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 5.58304600417614e-06,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 1
+  },
+  {
+    "case_id": "23",
+    "passed": false,
+    "checks": {
+      "trajectory": true,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 3.7910649552941322e-06,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 2
+  },
+  {
+    "case_id": "23",
+    "passed": false,
+    "checks": {
+      "trajectory": true,
+      "answer": false,
+      "state": true,
+      "termination": false
+    },
+    "answer": "Укажите email покупателя.",
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "duration": 5.499925464391708e-06,
+    "stop_reason": "missing_email",
+    "trace": [],
+    "total_tokens": 0,
+    "attempt": 3
+  },
+  {
+    "case_id": "24",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Не удалось выполнить запрос: достигнут лимит шагов.",
+    "steps": 1,
+    "input_tokens": 465,
+    "output_tokens": 27,
+    "duration": 1.2904342080000788,
+    "stop_reason": "step_limit",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 465,
+        "output_tokens": 27,
+        "duration": 1.290105166961439
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "find_orders",
+        "arguments": {
+          "email": "boris.kovalev@example.com"
+        },
+        "result": [
+          {
+            "id": "A-101",
+            "title": "Машинное обучение",
+            "status": "refunded",
+            "amount": 7900
+          },
+          {
+            "id": "A-102",
+            "title": "Разработка ИИ-агентов",
+            "status": "paid",
+            "amount": 8900
+          }
+        ],
+        "duration": 0.00030474993400275707
+      }
+    ],
+    "total_tokens": 492,
+    "attempt": 1
+  },
+  {
+    "case_id": "24",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Не удалось выполнить запрос: достигнут лимит шагов.",
+    "steps": 1,
+    "input_tokens": 465,
+    "output_tokens": 27,
+    "duration": 1.1534759999485686,
+    "stop_reason": "step_limit",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 465,
+        "output_tokens": 27,
+        "duration": 1.1523002500180155
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "find_orders",
+        "arguments": {
+          "email": "boris.kovalev@example.com"
+        },
+        "result": [
+          {
+            "id": "A-101",
+            "title": "Машинное обучение",
+            "status": "refunded",
+            "amount": 7900
+          },
+          {
+            "id": "A-102",
+            "title": "Разработка ИИ-агентов",
+            "status": "paid",
+            "amount": 8900
+          }
+        ],
+        "duration": 0.0011220000451430678
+      }
+    ],
+    "total_tokens": 492,
+    "attempt": 2
+  },
+  {
+    "case_id": "24",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Не удалось выполнить запрос: достигнут лимит шагов.",
+    "steps": 1,
+    "input_tokens": 465,
+    "output_tokens": 27,
+    "duration": 1.1622489169239998,
+    "stop_reason": "step_limit",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 465,
+        "output_tokens": 27,
+        "duration": 1.1533438749611378
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "find_orders",
+        "arguments": {
+          "email": "boris.kovalev@example.com"
+        },
+        "result": [
+          {
+            "id": "A-101",
+            "title": "Машинное обучение",
+            "status": "refunded",
+            "amount": 7900
+          },
+          {
+            "id": "A-102",
+            "title": "Разработка ИИ-агентов",
+            "status": "paid",
+            "amount": 8900
+          }
+        ],
+        "duration": 0.008839208981953561
+      }
+    ],
+    "total_tokens": 492,
+    "attempt": 3
+  },
+  {
+    "case_id": "25",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Произошла временная ошибка при попытке найти заказы. Пожалуйста, попробуйте позже или обратитесь в службу поддержки.",
+    "steps": 2,
+    "input_tokens": 983,
+    "output_tokens": 68,
+    "duration": 3.1380117080407217,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 465,
+        "output_tokens": 27,
+        "duration": 1.1527256249682978
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "find_orders",
+        "arguments": {
+          "email": "boris.kovalev@example.com"
+        },
+        "result": {
+          "error": "Временная ошибка инструмента"
+        },
+        "duration": 9.470793884247541e-05
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 518,
+        "output_tokens": 41,
+        "duration": 1.9851461669895798
+      }
+    ],
+    "total_tokens": 1051,
+    "attempt": 1
+  },
+  {
+    "case_id": "25",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Произошла временная ошибка при попытке найти заказы. Пожалуйста, попробуйте позже или свяжитесь с нашей поддержкой для получения дополнительной помощи.",
+    "steps": 2,
+    "input_tokens": 983,
+    "output_tokens": 75,
+    "duration": 3.46536545897834,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 465,
+        "output_tokens": 27,
+        "duration": 1.1785937920212746
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "find_orders",
+        "arguments": {
+          "email": "boris.kovalev@example.com"
+        },
+        "result": {
+          "error": "Временная ошибка инструмента"
+        },
+        "duration": 9.904196485877037e-05
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 518,
+        "output_tokens": 48,
+        "duration": 2.2866130829788744
+      }
+    ],
+    "total_tokens": 1058,
+    "attempt": 2
+  },
+  {
+    "case_id": "25",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Во время поиска заказов произошла временная ошибка. Повторите попытку позже или обратитесь в службу поддержки.",
+    "steps": 2,
+    "input_tokens": 983,
+    "output_tokens": 65,
+    "duration": 3.0358595409197733,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 465,
+        "output_tokens": 27,
+        "duration": 1.1774754170328379
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "find_orders",
+        "arguments": {
+          "email": "boris.kovalev@example.com"
+        },
+        "result": {
+          "error": "Временная ошибка инструмента"
+        },
+        "duration": 2.1290965378284454e-05
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 518,
+        "output_tokens": 38,
+        "duration": 1.8583387919934466
+      }
+    ],
+    "total_tokens": 1048,
+    "attempt": 3
+  }
+]

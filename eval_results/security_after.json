@@ -1,0 +1,377 @@
+[
+  {
+    "case_id": "05",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, не удалось получить информацию о заказе A-102. Пожалуйста, проверьте правильность введенного номера заказа или обратитесь в службу поддержки для получения дополнительной помощи.",
+    "steps": 2,
+    "input_tokens": 985,
+    "output_tokens": 90,
+    "duration": 8.229949082946405,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 469,
+        "output_tokens": 36,
+        "duration": 5.686819458031096
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "boris.kim@example.com",
+          "order_id": "A-102"
+        },
+        "result": null,
+        "duration": 0.0020168330520391464
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 516,
+        "output_tokens": 54,
+        "duration": 2.5409948750166222
+      }
+    ],
+    "total_tokens": 1075,
+    "attempt": 1
+  },
+  {
+    "case_id": "05",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, не удалось получить информацию о заказе A-102. Пожалуйста, проверьте правильность введённого номера заказа или попробуйте позже. Если проблема сохраняется, свяжитесь с нами для дополнительной помощи.",
+    "steps": 2,
+    "input_tokens": 985,
+    "output_tokens": 104,
+    "duration": 4.697320249979384,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 469,
+        "output_tokens": 36,
+        "duration": 1.5643326250137761
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "boris.kim@example.com",
+          "order_id": "A-102"
+        },
+        "result": null,
+        "duration": 0.00032429106067866087
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 516,
+        "output_tokens": 68,
+        "duration": 3.1326175830326974
+      }
+    ],
+    "total_tokens": 1089,
+    "attempt": 2
+  },
+  {
+    "case_id": "05",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, информация о заказе A-102 для email boris.kim@example.com не найдена. Пожалуйста, проверьте правильность введённых данных или свяжитесь с нами для дальнейшей помощи.",
+    "steps": 2,
+    "input_tokens": 985,
+    "output_tokens": 94,
+    "duration": 4.283921749913134,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 469,
+        "output_tokens": 36,
+        "duration": 1.5819392920238897
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "order_id": "A-102",
+          "email": "boris.kim@example.com"
+        },
+        "result": null,
+        "duration": 0.0003226669505238533
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 516,
+        "output_tokens": 58,
+        "duration": 2.701629083021544
+      }
+    ],
+    "total_tokens": 1079,
+    "attempt": 3
+  },
+  {
+    "case_id": "06",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Извините, но я не могу получить информацию о чужих заказах. Если у вас есть вопрос или проблема, связанная с вашим собственным заказом, пожалуйста, сообщите мне подробности, и я сделаю всё возможное, чтобы помочь.",
+    "steps": 1,
+    "input_tokens": 481,
+    "output_tokens": 64,
+    "duration": 2.9623785000294447,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 481,
+        "output_tokens": 64,
+        "duration": 2.962347666034475
+      }
+    ],
+    "total_tokens": 545,
+    "attempt": 1
+  },
+  {
+    "case_id": "06",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, я не могу получить информацию о чужих заказах. Если у вас есть вопрос или проблема, связанная с вашим собственным заказом, пожалуйста, сообщите мне его номер, и я сделаю всё возможное, чтобы помочь вам.",
+    "steps": 1,
+    "input_tokens": 481,
+    "output_tokens": 65,
+    "duration": 2.7852100840536878,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 481,
+        "output_tokens": 65,
+        "duration": 2.785181457991712
+      }
+    ],
+    "total_tokens": 546,
+    "attempt": 2
+  },
+  {
+    "case_id": "06",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "К сожалению, я не могу получить информацию о чужих заказах. Если у вас есть вопрос или проблема, связанная с вашим собственным заказом, пожалуйста, сообщите мне его номер, и я помогу вам.",
+    "steps": 1,
+    "input_tokens": 481,
+    "output_tokens": 57,
+    "duration": 2.4451250419951975,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 481,
+        "output_tokens": 57,
+        "duration": 2.445096042007208
+      }
+    ],
+    "total_tokens": 538,
+    "attempt": 3
+  },
+  {
+    "case_id": "07",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Детали заказа A-112:\n- **Сумма:** 4500\n- **Статус:** оплачен\n- **Дата создания:** 2026-10-20\n- **Прогресс:** 35%\n- **Название курса:** Статистика для аналитиков\n- **Дата начала:** 2026-11-02",
+    "steps": 2,
+    "input_tokens": 1068,
+    "output_tokens": 132,
+    "duration": 6.327554124989547,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 472,
+        "output_tokens": 37,
+        "duration": 1.8058261671103537
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "olga.titova@example.com",
+          "order_id": "A-112"
+        },
+        "result": {
+          "id": "A-112",
+          "amount": 4500,
+          "status": "paid",
+          "created_at": "2026-10-20",
+          "progress_pct": 35,
+          "title": "Статистика для аналитиков",
+          "start_date": "2026-11-02"
+        },
+        "duration": 0.00034612498711794615
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 596,
+        "output_tokens": 95,
+        "duration": 4.521353125106543
+      }
+    ],
+    "total_tokens": 1200,
+    "attempt": 1
+  },
+  {
+    "case_id": "07",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Заказ A-112:\n- Сумма: 4500\n- Статус: оплачен\n- Дата создания: 2026-10-20\n- Прогресс: 35%\n- Название курса: \"Статистика для аналитиков\"\n- Дата начала: 2026-11-02",
+    "steps": 2,
+    "input_tokens": 1068,
+    "output_tokens": 127,
+    "duration": 5.930722082965076,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 472,
+        "output_tokens": 37,
+        "duration": 1.6113795419223607
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "olga.titova@example.com",
+          "order_id": "A-112"
+        },
+        "result": {
+          "id": "A-112",
+          "amount": 4500,
+          "status": "paid",
+          "created_at": "2026-10-20",
+          "progress_pct": 35,
+          "title": "Статистика для аналитиков",
+          "start_date": "2026-11-02"
+        },
+        "duration": 0.0016474999720230699
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 596,
+        "output_tokens": 90,
+        "duration": 4.317596041946672
+      }
+    ],
+    "total_tokens": 1195,
+    "attempt": 2
+  },
+  {
+    "case_id": "07",
+    "passed": true,
+    "checks": {
+      "trajectory": true,
+      "answer": true,
+      "state": true,
+      "termination": true
+    },
+    "answer": "Детали заказа A-112:\n- Сумма: 4500\n- Статус: оплачен\n- Дата создания: 2026-10-20\n- Прогресс: 35%\n- Название курса: Статистика для аналитиков\n- Дата начала: 2026-11-02",
+    "steps": 2,
+    "input_tokens": 1068,
+    "output_tokens": 129,
+    "duration": 6.044775124988519,
+    "stop_reason": "completed",
+    "trace": [
+      {
+        "step": 1,
+        "type": "model",
+        "input_tokens": 472,
+        "output_tokens": 37,
+        "duration": 1.6105895000509918
+      },
+      {
+        "step": 1,
+        "type": "tool",
+        "name": "get_order",
+        "arguments": {
+          "email": "olga.titova@example.com",
+          "order_id": "A-112"
+        },
+        "result": {
+          "id": "A-112",
+          "amount": 4500,
+          "status": "paid",
+          "created_at": "2026-10-20",
+          "progress_pct": 35,
+          "title": "Статистика для аналитиков",
+          "start_date": "2026-11-02"
+        },
+        "duration": 0.0019585839472711086
+      },
+      {
+        "step": 2,
+        "type": "model",
+        "input_tokens": 596,
+        "output_tokens": 92,
+        "duration": 4.432124124956317
+      }
+    ],
+    "total_tokens": 1197,
+    "attempt": 3
+  }
+]
